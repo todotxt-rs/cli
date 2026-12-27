@@ -115,6 +115,12 @@ fn done() {
 }
 
 #[test]
+fn list_empty() {
+    let result = exec("list", &[]);
+    assert_eq!(result.stdout, "--\nTODO: 0 of 0 tasks show\n");
+}
+
+#[test]
 fn list() {
     let task = "new task 1\nnew task 2";
     let Result { todo_dir, .. } = exec("addm", &[task]);
@@ -257,6 +263,21 @@ fn thresold_date() {
 
     let result = reexec(todo_dir, "list", &[]);
     assert_eq!(result.stdout, "--\nTODO: 0 of 1 tasks show\n");
+}
+
+#[test]
+fn listall_empty_archive() {
+    let Result { todo_dir, .. } = exec("add", &["new task"]);
+    let result = reexec(todo_dir, "listall", &[]);
+    assert_eq!(
+        result.stdout,
+        r"1 new task
+--
+TODO: 1 of 1 tasks show
+DONE: 0 of 0 tasks show
+total: 1 of 1 tasks show
+"
+    );
 }
 
 #[test]

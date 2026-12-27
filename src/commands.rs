@@ -369,7 +369,7 @@ where
     let list = crate::List::from(file)?;
     let total = list.len();
 
-    let width = total.ilog10() as usize + 1;
+    let width = total.max(1).ilog10() as usize + 1;
 
     let tasks = list
         .iter()
