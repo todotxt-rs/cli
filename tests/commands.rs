@@ -391,6 +391,24 @@ fn r#move() {
 }
 
 #[test]
+fn move_to_same_file() {
+    for dest in ["todo.txt", "./todo.txt"] {
+        let result = exec("addm", &["first\nsecond"]);
+        let result = reexec(result.todo_dir, "move", &["1", dest]);
+        assert_eq!(result.todo, "first\nsecond\n");
+    }
+}
+
+#[test]
+fn move_to_hard_link() {
+    let Result { todo_dir, .. } = exec("addm", &["first\nsecond"]);
+    std::fs::hard_link(todo_dir.join("todo.txt"), todo_dir.join("done.txt")).unwrap();
+    let result = reexec(todo_dir, "move", &["2", "done.txt", "todo.txt"]);
+    assert_eq!(result.todo, "first\nsecond\n");
+    assert_eq!(result.done, result.todo);
+}
+
+#[test]
 #[cfg(feature = "extended")]
 fn note() {
     let task = "new task";

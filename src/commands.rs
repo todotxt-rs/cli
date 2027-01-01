@@ -652,6 +652,11 @@ pub(crate) fn r#move(
     let dest_file = format!("{}/{dest}", config.todo_dir);
     let mut dest_list = crate::List::from(&dest_file)?;
 
+    // Saving both snapshots of the same file would duplicate the moved task.
+    if same_file::is_same_file(&src_file, &dest_file)? {
+        return Ok(());
+    }
+
     let task = src_list.remove(*item);
     dest_list.push(task.clone());
 

@@ -12,6 +12,7 @@ edition = "2024"
 anyhow = "1.0"
 jiff = "1.0"
 regex = "1.5"
+same-file = "1.0"
 
 [dependencies.envir]
 version = "1.0"
